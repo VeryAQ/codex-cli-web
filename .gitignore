@@ -1,0 +1,8 @@
+node_modules/
+web/dist/
+.codex-web/
+.codex-web/uploads/
+server/dist/
+.idea/
+*.tgz
+.npmrc

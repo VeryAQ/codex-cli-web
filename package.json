@@ -1,0 +1,45 @@
+{
+  "name": "@very_aq/codex-cli-web",
+  "version": "0.0.22",
+  "private": false,
+  "bin": {
+    "ccw": "bin/ccw.js"
+  },
+  "files": [
+    "bin/ccw",
+    "bin/ccw.js",
+    "server/dist",
+    "web/dist",
+    "README.md"
+  ],
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green --kill-others-on-fail \"npm -w server run dev\" \"wait-on http-get://127.0.0.1:8787/api/health && npm -w web run dev\"",
+    "build": "npm -w web run build && npm -w server run build",
+    "codex:generate": "npm -w server run codex:generate",
+    "start": "node server/dist/index.js",
+    "test": "npm -w server test",
+    "prepack": "npm run build",
+    "update": "npm version patch --no-git-tag-version &&  npm publish --access public  "
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "busboy": "^1.6.0",
+    "express": "^4.19.2",
+    "micromark-util-sanitize-uri": "^2.0.1",
+    "remark-breaks": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "socket.io": "^4.8.3",
+    "unified": "^11.0.5",
+    "ws": "^8.17.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wait-on": "^8.0.5"
+  }
+}

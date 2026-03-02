@@ -1,0 +1,34 @@
+{
+  "+comment": "CODEX_CONFIG 示例文件。启动时可用：CODEX_CONFIG=./config.json npm start。请保持 JSON 格式，不要写 // 注释。",
+  "web": {
+    "+comment": "Web 服务配置。host/port 控制监听地址；uploadBaseDir 建议保持相对路径并放在项目目录内。",
+    "host": "127.0.0.1",
+    "port": 8787,
+    "openThreadTurnsLimit": 2,
+    "maxUploadBytes": 104857600,
+    "uploadBaseDir": ".codex-web/uploads",
+    "history": {
+      "+comment": "历史配置。mode 可选 off/shadow/primary；dbPath 为 SQLite 文件路径；pageLimit 为历史分页默认大小（按 user/assistant 边界计数）。",
+      "mode": "primary",
+      "dbPath": ".codex-web/history.db",
+      "pageLimit": 2
+    }
+  },
+  "auth": {
+    "+comment": "认证与用户数据配置。sessionToken 建议替换为高强度随机字符串。",
+    "sessionToken": "replace-with-your-session-token",
+    "dbPath": ".codex-web/auth.db"
+  },
+  "codex": {
+    "+comment": "Codex 运行配置。allowedCwdRoots 为空时走默认策略；historyPersistence 可选 none/save-all/resume-based。",
+    "bin": "codex",
+    "+comment_appServerArgs": "Codex app-server 启动参数（子命令 + 参数数组）。如原生 Windows 下命令不一致，可在此覆盖。",
+    "appServerArgs": ["app-server", "--listen", "stdio://"],
+    "cwd": ".",
+    "allowedCwdRoots": [],
+    "approvalPolicy": "on-request",
+    "sandboxMode": "workspace-write",
+    "historyPersistence": null,
+    "disableResponseStorage": null
+  }
+}
